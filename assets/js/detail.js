@@ -208,6 +208,7 @@ async function renderPages(x, viewer, status, zoomLabel) {
 Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json',{cache:'no-store'});if(!r.ok)throw Error('manufacturer registry');const makers=await r.json();const datasets=await Promise.all(makers.filter(m=>m.active!==false).map(async m=>{const res=await fetch('../data/'+m.data,{cache:'no-store'});if(!res.ok)throw Error(m.id);return res.json()}));return datasets.flat()}).then(async data=>{
   const x=data.find(v=>v.id===id);
   if(!x){box.textContent='해당 제품을 찾을 수 없습니다.';return}
+  if(x.presentation==='overview'){location.replace('index.html?maker='+encodeURIComponent(x.maker));return;}
   document.title=x.series+' | HR COMP';
   document.querySelector('#detailtitle').textContent=x.series;
   document.querySelector('#breadcrumb').textContent=x.maker+' / '+x.category+' / '+x.series;
