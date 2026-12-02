@@ -4,7 +4,15 @@
     "name": "HIGHLY",
     "order": 1,
     "active": true,
-    "data": "products/highly.json"
+    "data": "products/highly.json",
+    "title": "HIGHLY Compressor",
+    "description": "냉동공조용 압축기 · 정속형 압축기 · 인버터 압축기",
+    "external_links": [
+      {
+        "label": "HIGHLY 공식 홈페이지 ↗",
+        "url": "https://en.highly.cc/"
+      }
+    ]
   },
   {
     "id": "SANHUA",
@@ -12,18 +20,41 @@
     "order": 2,
     "active": true,
     "data": "products/sanhua.json",
-    "external_search": {
-      "label": "SANHUA 전체 제품 검색 ↗",
-      "url": "https://www.sanhuaselector.com/",
-      "description": "현재 소개된 제품 외에도 제조사 공식 제품 검색 서비스에서 전체 제품 및 상세 사양을 확인할 수 있습니다."
-    }
+    "title": "SANHUA Components",
+    "description": "냉동공조용 밸브 · 냉매 제어기기 · 냉동공조 부품",
+    "external_links": [
+      {
+        "label": "SANHUA 공식 홈페이지 (한국어) ↗",
+        "url": "https://www.sanhuaeurope.com/ko/"
+      },
+      {
+        "label": "전체 제품 검색 및 선정 ↗",
+        "url": "https://www.sanhuaselector.com/"
+      },
+      {
+        "label": "제조사 카탈로그 및 기술자료 ↗",
+        "url": "https://www.sanhuaeurope.com/ko/technical-info"
+      }
+    ]
   },
   {
     "id": "BAILU",
     "name": "BAILU",
     "order": 3,
     "active": true,
-    "data": "products/bailu.json"
+    "data": "products/bailu.json",
+    "title": "BAILU (EGRET GROUP)",
+    "description": "냉동공조용 압력스위치 및 압력제어기",
+    "external_links": [
+      {
+        "label": "제조사 공식 홈페이지 ↗",
+        "url": "https://www.bailudianqi.com/"
+      },
+      {
+        "label": "제조사 회사소개 ↗",
+        "url": "https://www.bailudianqi.com/en/h-col-219.html"
+      }
+    ]
   },
   {
     "id": "JELPC",
@@ -31,6 +62,18 @@
     "order": 4,
     "active": true,
     "data": "products/jelpc.json",
-    "presentation": "overview"
+    "presentation": "overview",
+    "title": "JELPC 공압기기",
+    "description": "방향제어기기 · 밸브섬 · 구동기기 · 에어 클린 유니트 · 공압 부속품",
+    "external_links": [
+      {
+        "label": "JELPC 공식 홈페이지 (한국어) ↗",
+        "url": "https://kr.jelpc.com/"
+      },
+      {
+        "label": "제조사 종합 카탈로그 ↗",
+        "url": "https://kr.jelpc.com/download/"
+      }
+    ]
   }
 ]

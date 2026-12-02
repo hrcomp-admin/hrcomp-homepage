@@ -8,6 +8,8 @@
 @media(max-width:900px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.catalogue-grid{grid-template-columns:1fr}.catalogue-cover{height:200px}}
 
-.toolbar[hidden],#result[hidden],#manufacturer-external[hidden]{display:none!important}
+.toolbar[hidden],#result[hidden],#manufacturer-header[hidden]{display:none!important}
 .overview-section{margin-top:24px;margin-bottom:30px}.overview-section h2{margin-bottom:12px}.overview-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}.overview-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.overview-group{display:block;text-decoration:none}.overview-group h3{margin:0 0 8px}.overview-group p{margin:0 0 10px}.overview-group .body{padding:16px}.overview-group b{font-size:14px}
 @media(max-width:900px){.overview-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.overview-groups{grid-template-columns:1fr}}
+
+.manufacturer-header{margin-top:24px;margin-bottom:22px}.manufacturer-header h2{margin-bottom:12px}.manufacturer-header .overview-actions{margin-bottom:0}.manufacturer-header .lead{margin-top:12px}
