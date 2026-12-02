@@ -222,6 +222,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
   visual.append(photo);
   const info=element('div','series-info');
   info.append(element('span','tag',x.maker+' / '+x.category),element('h2','',x.series),element('p','lead',x.name));
+  if(x.manufacturer_name){info.append(element('h3','',x.manufacturer_name));if(x.manufacturer_legal_name)info.append(element('p','lead',x.manufacturer_legal_name));}
   if(x.function){
     const heading=element('h3','product-function-heading','주요 역할 · 기능');
     info.append(heading,element('p','product-function',x.function));
@@ -231,8 +232,8 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
   // Optional manufacturer links, configured in product data.
   if(x.external_groups?.length || x.external_links?.length){
     const external=element('section','pdfbox manufacturer-detail-links');
-    external.append(element('h3','','제품군별 상세 제품보기'));
-    external.append(element('p','lead','제조사 공식 사이트에서 제품군별 모델 및 상세 사양을 확인할 수 있습니다. 외부 사이트는 새 탭에서 열립니다.'));
+    external.append(element('h3','','제조사 공식 정보'));
+    external.append(element('p','lead','제조사 공식 사이트에서 제품정보 및 회사소개를 확인할 수 있습니다. 외부 사이트는 새 탭에서 열립니다.'));
     const grid=element('div','grid3');
     for(const group of x.external_groups||[]){
       const a=element('a','panel');a.href=group.url;a.target='_blank';a.rel='noopener noreferrer';
@@ -346,8 +347,8 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
       const page=element('div','bailu-page');
       page.append(element('div','pdf-page-label',x.maker+' 제조사 원본 카탈로그 '+(x.start+i)+'페이지 / '+x.end+'페이지'));
       const koPanels=[
-        ['제조사 소개 | BAILU','회사 소개','BAILU 제조사의 회사 소개 자료입니다.','원본 안내','회사 소개 원문은 아래 제조사 원본 이미지에서 확인하실 수 있습니다.'],
-        ['제조사 소개 | BAILU (영문)','회사 소개','BAILU 제조사의 영문 회사 소개 자료입니다.','원본 안내','제조사 정보와 인증 관련 내용은 원본 카탈로그를 기준으로 확인하십시오.'],
+        ['제조사 소개 | BAILU (EGRET GROUP)','회사 소개','BAILU (EGRET GROUP)의 회사 소개 자료입니다.','원본 안내','회사 소개 원문은 아래 제조사 원본 이미지에서 확인하실 수 있습니다.'],
+        ['제조사 소개 | BAILU (EGRET GROUP) (영문)','회사 소개','BAILU (EGRET GROUP)의 영문 회사 소개 자료입니다.','원본 안내','제조사 정보와 인증 관련 내용은 원본 카탈로그를 기준으로 확인하십시오.'],
         ['자동복귀형 압력스위치 | BLPS-YKHL','용도','냉동·공조 시스템 및 공기압축기 등에서 고압 또는 저압을 감지하고 전기 접점을 개폐하여 장비를 보호·제어합니다.','주요 특징','나사식·동관 용접식 등 연결 방식을 선택할 수 있으며, 단자형·리드선형 접속과 상시 열림/상시 닫힘 접점 구성을 제공합니다. 설정 압력 범위는 모델별로 확인하십시오.'],
         ['수동복귀형 압력스위치 | BLPS-YKM','용도','냉동·공조 장비 등에서 압력 이상 발생 시 회로를 차단하고, 조건을 확인한 뒤 수동으로 복귀시키는 압력 보호 장치입니다.','주요 특징','연결 및 전기 접속 방식이 다양하며, 자동복귀를 방지하는 수동 리셋 구조를 적용합니다. 모델별 압력 범위와 복귀 조건은 원본 기술자료를 확인하십시오.'],
         ['외형도 및 치수 | BLPS-YK 계열','도면 안내','연결부, 리드선, 단자 및 설치 형태에 따른 외형도입니다.','확인 사항','도면의 단위는 mm이며, 실제 선정 시 모델별 연결 방식·치수·장착 방향을 원본 도면과 대조하십시오.'],
