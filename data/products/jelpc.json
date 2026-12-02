@@ -3,7 +3,7 @@
     "id": "jelpc-pneumatic",
     "maker": "JELPC",
     "category": "공압기기",
-    "name": "방향제어기기 · 구동기기 · 에어 클린 유니트 · 공압 부속품",
+    "name": "방향제어기기 · 밸브섬 · 구동기기 · 에어 클린 유니트 · 공압 부속품",
     "series": "JELPC 공압기기",
     "start": 1,
     "end": 15,
@@ -27,6 +27,48 @@
       "assets/images/jelpc/page-13.jpg",
       "assets/images/jelpc/page-14.jpg",
       "assets/images/jelpc/page-15.jpg"
+    ],
+    "external_groups": [
+      {
+        "label": "방향제어기기",
+        "url": "https://kr.jelpc.com/product/control-component/",
+        "description": "솔레노이드 밸브, 공압제어밸브, 유량제어밸브",
+        "image": "assets/images/jelpc/page-07.jpg"
+      },
+      {
+        "label": "밸브섬",
+        "url": "https://kr.jelpc.com/product/valve-terminal/",
+        "description": "매니폴드 및 통신형 밸브 시스템",
+        "image": "assets/images/jelpc/page-08.jpg"
+      },
+      {
+        "label": "구동기기",
+        "url": "https://kr.jelpc.com/product/execution-component/",
+        "description": "표준 실린더, 미니 실린더, 에어그리퍼",
+        "image": "assets/images/jelpc/page-10.jpg"
+      },
+      {
+        "label": "에어 클린 유니트",
+        "url": "https://kr.jelpc.com/product/air-source-unit/",
+        "description": "필터, 레귤레이터, 루브리케이터",
+        "image": "assets/images/jelpc/page-12.jpg"
+      },
+      {
+        "label": "공압 부속품",
+        "url": "https://kr.jelpc.com/product/pneumatic-accessory/",
+        "description": "완충기, 피팅, 소음기, 튜브",
+        "image": "assets/images/jelpc/page-14.jpg"
+      }
+    ],
+    "external_links": [
+      {
+        "label": "JELPC 공식 홈페이지 (한국어) ↗",
+        "url": "https://kr.jelpc.com/"
+      },
+      {
+        "label": "제조사 카탈로그 ↗",
+        "url": "https://kr.jelpc.com/download/"
+      }
     ]
   }
 ]

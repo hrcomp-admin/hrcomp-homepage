@@ -11,7 +11,12 @@
     "name": "SANHUA",
     "order": 2,
     "active": true,
-    "data": "products/sanhua.json"
+    "data": "products/sanhua.json",
+    "external_search": {
+      "label": "SANHUA 전체 제품 검색 ↗",
+      "url": "https://www.sanhuaselector.com/",
+      "description": "현재 소개된 제품 외에도 제조사 공식 제품 검색 서비스에서 전체 제품 및 상세 사양을 확인할 수 있습니다."
+    }
   },
   {
     "id": "BAILU",

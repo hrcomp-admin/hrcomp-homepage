@@ -227,6 +227,24 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
   }
   info.append(element('p','lead series-pages','원본 카탈로그 '+x.start+'–'+x.end+'페이지'));
   const actions=element('div','actions');const back=element('a','btn light','← 제품 목록으로 돌아가기');back.href='index.html?maker='+encodeURIComponent(x.maker);actions.append(back);info.append(actions);section.append(visual,info);
+  // Optional manufacturer links, configured in product data.
+  if(x.external_groups?.length || x.external_links?.length){
+    const external=element('section','pdfbox manufacturer-detail-links');
+    external.append(element('h3','','제품군별 상세 제품보기'));
+    external.append(element('p','lead','제조사 공식 사이트에서 제품군별 모델 및 상세 사양을 확인할 수 있습니다. 외부 사이트는 새 탭에서 열립니다.'));
+    const grid=element('div','grid3');
+    for(const group of x.external_groups||[]){
+      const a=element('a','panel');a.href=group.url;a.target='_blank';a.rel='noopener noreferrer';
+      if(group.image){const img=element('img');img.src='../'+group.image;img.alt=group.label+' 카탈로그';img.loading='lazy';a.append(img);}
+      const body=element('div','body');body.append(element('h3','',group.label),element('p','',group.description),element('strong','','상세 제품보기 ↗'));a.append(body);grid.append(a);
+    }
+    external.append(grid);
+    const links=element('div','actions');
+    for(const item of x.external_links||[]){const a=element('a','btn light',item.label);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
+    external.append(links);
+    // Keep links separate from the existing catalogue viewer.
+    section._externalLinks=external;
+  }
   // BAILU: six original catalogue pages as static images; other PDF viewers untouched.
   if(x.image_pages && x.image_pages.length){
     const imageBox=element('section','pdfbox bailu-image-catalog');
@@ -327,7 +345,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
       const img=element('img','bailu-page-image');img.src='../'+src;img.alt=x.maker+' 원본 카탈로그 '+(x.start+i)+'페이지';img.loading=i===0?'eager':'lazy';img.decoding='async';
       link.append(img);page.append(link);viewer.append(page);
     });
-    imageBox.append(viewer);box.replaceChildren(section,imageBox);
+    imageBox.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),imageBox);
     if(x.note)box.append(element('p','notice',x.note));
     return;
   }
@@ -351,7 +369,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
       if(i===1)img.fetchPriority='high';
       page.append(img);imageBox.append(page);
     }
-    box.replaceChildren(section,imageBox);
+    box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),imageBox);
     if(x.note)box.append(element('p','notice',x.note));
     return;
   }
@@ -361,7 +379,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
   const zoomOut=element('button','pdf-control','−');zoomOut.type='button';zoomOut.setAttribute('aria-label','축소');
   const zoomLabel=element('span','pdf-zoom','100%');const reset=element('button','pdf-control','100%');reset.type='button';reset.setAttribute('aria-label','원래 크기');const zoomIn=element('button','pdf-control','+');zoomIn.type='button';zoomIn.setAttribute('aria-label','확대');
   controls.append(status,zoomOut,zoomLabel,zoomIn,reset);pdf.append(controls);
-  const viewer=element('div','pdf-series-viewer');viewer.setAttribute('aria-label','PDF 기술자료. 모바일에서 두 손가락으로 확대 축소할 수 있습니다.');pdf.append(viewer);box.replaceChildren(section,pdf);
+  const viewer=element('div','pdf-series-viewer');viewer.setAttribute('aria-label','PDF 기술자료. 모바일에서 두 손가락으로 확대 축소할 수 있습니다.');pdf.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),pdf);
   try{const api=await renderPages(x,viewer,status,zoomLabel);zoomIn.onclick=api.zoomIn;zoomOut.onclick=api.zoomOut;reset.onclick=api.reset}
   catch(e){status.textContent='기술자료를 표시하지 못했습니다.';viewer.replaceChildren(element('p','notice','PDF 표시 라이브러리 또는 네트워크 연결을 확인해 주세요.'));console.error(e)}
   if(x.note)box.append(element('p','notice',x.note));
