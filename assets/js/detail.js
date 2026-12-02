@@ -245,6 +245,24 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
     // Keep links separate from the existing catalogue viewer.
     section._externalLinks=external;
   }
+  // Optional original PDF brochures, shared by all manufacturers.
+  const brochures=[];
+  if(Array.isArray(x.catalogues) && x.catalogues.length){
+    const block=element('section','pdfbox catalogue-section');
+    block.append(element('h3','','카탈로그 (CATALOGUES)'),element('p','lead','산업별·제품별 원본 카탈로그를 열람하거나 다운로드할 수 있습니다.'));
+    const grid=element('div','catalogue-grid');
+    for(const item of x.catalogues){
+      const card=element('article','catalogue-card');
+      const preview=element('a','catalogue-cover');preview.href='../'+item.pdf;preview.target='_blank';preview.rel='noopener noreferrer';preview.setAttribute('aria-label',item.title+' PDF 열람 (새 탭)');
+      const img=element('img');img.src='../'+item.cover;img.alt=item.title+' 카탈로그 표지';img.loading='lazy';img.decoding='async';preview.append(img);
+      const body=element('div','catalogue-body');body.append(element('h4','',item.title),element('p','catalogue-meta','PDF · '+item.pages+'페이지'));
+      const actions=element('div','catalogue-actions');
+      const view=element('a','btn light','열람 ↗');view.href=preview.href;view.target='_blank';view.rel='noopener noreferrer';view.setAttribute('aria-label',item.title+' 열람 (새 탭)');
+      const download=element('a','btn light','다운로드');download.href=preview.href;download.download=item.pdf.split('/').pop();download.setAttribute('aria-label',item.title+' 다운로드');
+      actions.append(view,download);body.append(actions);card.append(preview,body);grid.append(card);
+    }
+    block.append(grid);brochures.push(block);
+  }
   // BAILU: six original catalogue pages as static images; other PDF viewers untouched.
   if(x.image_pages && x.image_pages.length){
     const imageBox=element('section','pdfbox bailu-image-catalog');
@@ -345,7 +363,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
       const img=element('img','bailu-page-image');img.src='../'+src;img.alt=x.maker+' 원본 카탈로그 '+(x.start+i)+'페이지';img.loading=i===0?'eager':'lazy';img.decoding='async';
       link.append(img);page.append(link);viewer.append(page);
     });
-    imageBox.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),imageBox);
+    imageBox.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),...brochures,imageBox);
     if(x.note)box.append(element('p','notice',x.note));
     return;
   }
@@ -369,7 +387,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
       if(i===1)img.fetchPriority='high';
       page.append(img);imageBox.append(page);
     }
-    box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),imageBox);
+    box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),...brochures,imageBox);
     if(x.note)box.append(element('p','notice',x.note));
     return;
   }
@@ -379,7 +397,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
   const zoomOut=element('button','pdf-control','−');zoomOut.type='button';zoomOut.setAttribute('aria-label','축소');
   const zoomLabel=element('span','pdf-zoom','100%');const reset=element('button','pdf-control','100%');reset.type='button';reset.setAttribute('aria-label','원래 크기');const zoomIn=element('button','pdf-control','+');zoomIn.type='button';zoomIn.setAttribute('aria-label','확대');
   controls.append(status,zoomOut,zoomLabel,zoomIn,reset);pdf.append(controls);
-  const viewer=element('div','pdf-series-viewer');viewer.setAttribute('aria-label','PDF 기술자료. 모바일에서 두 손가락으로 확대 축소할 수 있습니다.');pdf.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),pdf);
+  const viewer=element('div','pdf-series-viewer');viewer.setAttribute('aria-label','PDF 기술자료. 모바일에서 두 손가락으로 확대 축소할 수 있습니다.');pdf.append(viewer);box.replaceChildren(section,...(section._externalLinks?[section._externalLinks]:[]),...brochures,pdf);
   try{const api=await renderPages(x,viewer,status,zoomLabel);zoomIn.onclick=api.zoomIn;zoomOut.onclick=api.zoomOut;reset.onclick=api.reset}
   catch(e){status.textContent='기술자료를 표시하지 못했습니다.';viewer.replaceChildren(element('p','notice','PDF 표시 라이브러리 또는 네트워크 연결을 확인해 주세요.'));console.error(e)}
   if(x.note)box.append(element('p','notice',x.note));

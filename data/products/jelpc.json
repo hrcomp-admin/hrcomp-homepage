@@ -69,6 +69,44 @@
         "label": "제조사 카탈로그 ↗",
         "url": "https://kr.jelpc.com/download/"
       }
+    ],
+    "catalogues": [
+      {
+        "title": "반도체 산업",
+        "pdf": "catalog/jelpc/semiconductor.pdf",
+        "cover": "assets/images/jelpc/catalogues/semiconductor.jpg",
+        "pages": 10
+      },
+      {
+        "title": "리튬배터리 산업",
+        "pdf": "catalog/jelpc/lithium-battery.pdf",
+        "cover": "assets/images/jelpc/catalogues/lithium-battery.jpg",
+        "pages": 8
+      },
+      {
+        "title": "반도체 · 리튬배터리 · 상용차",
+        "pdf": "catalog/jelpc/industrial-solutions.pdf",
+        "cover": "assets/images/jelpc/catalogues/industrial-solutions.jpg",
+        "pages": 28
+      },
+      {
+        "title": "섬유산업",
+        "pdf": "catalog/jelpc/textile.pdf",
+        "cover": "assets/images/jelpc/catalogues/textile.jpg",
+        "pages": 4
+      },
+      {
+        "title": "밸브섬",
+        "pdf": "catalog/jelpc/valve-terminal.pdf",
+        "cover": "assets/images/jelpc/catalogues/valve-terminal.jpg",
+        "pages": 16
+      },
+      {
+        "title": "제품 종합 소개",
+        "pdf": "catalog/jelpc/overview.pdf",
+        "cover": "assets/images/jelpc/catalogues/overview.jpg",
+        "pages": 8
+      }
     ]
   }
 ]
