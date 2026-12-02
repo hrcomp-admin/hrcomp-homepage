@@ -30,6 +30,7 @@
     "name": "JELPC",
     "order": 4,
     "active": true,
-    "data": "products/jelpc.json"
+    "data": "products/jelpc.json",
+    "presentation": "overview"
   }
 ]
