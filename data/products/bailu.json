@@ -24,24 +24,12 @@
     "manufacturer_legal_name": "江苏白鹭电器集团股份有限公司",
     "external_links": [
       {
-        "label": "제조사 공식 홈페이지 ↗",
-        "url": "https://www.bailudianqi.com/"
+        "label": "제조사 영문 홈페이지 ↗",
+        "url": "https://www.egretmfg.com/"
       },
       {
-        "label": "제조사 회사소개 ↗",
-        "url": "https://www.bailudianqi.com/en/h-col-219.html"
-      }
-    ],
-    "external_groups": [
-      {
-        "label": "자동복귀형 압력스위치",
-        "description": "제조사 상세 제품정보 (대표 모델)",
-        "url": "https://www.bailudianqi.com/sys-pd/401.html"
-      },
-      {
-        "label": "수동복귀형 압력스위치",
-        "description": "제조사 상세 제품정보 (대표 모델)",
-        "url": "https://www.bailudianqi.com/sys-pd/398.html"
+        "label": "압력스위치 제품소개 ↗",
+        "url": "https://www.egretmfg.com/products/ac-pressure-switch/"
       }
     ]
   }
