@@ -265,7 +265,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
     }
     block.append(grid);brochures.push(block);
   }
-  // BAILU: six original catalogue pages as static images; other PDF viewers untouched.
+  // BAILU: selected original catalogue pages as static images; other PDF viewers untouched.
   if(x.image_pages && x.image_pages.length){
     const imageBox=element('section','pdfbox bailu-image-catalog');
     imageBox.append(element('h3','','제품 기술자료 · '+x.series));
@@ -354,7 +354,7 @@ Promise.resolve().then(async()=>{const r=await fetch('../data/manufacturers.json
         ['외형도 및 치수 | BLPS-YK 계열','도면 안내','연결부, 리드선, 단자 및 설치 형태에 따른 외형도입니다.','확인 사항','도면의 단위는 mm이며, 실제 선정 시 모델별 연결 방식·치수·장착 방향을 원본 도면과 대조하십시오.'],
         ['기술사양 및 압력 설정값','사양 안내','압력 설정 범위, 압력 허용오차, 접점 형식, 접점 용량, 절연 특성, 사용 온도 및 내구성 등의 기술자료입니다.','주의 사항','표의 수치·단위와 모델별 개폐 압력은 오역을 방지하기 위해 아래 제조사 원본 표를 그대로 제공합니다. 구매 및 설계 적용 전 해당 모델의 사양을 재확인하십시오.']
       ];
-      const k=x.maker==='BAILU'?koPanels[i]:null;
+      const k=x.maker==='BAILU'?koPanels[x.start+i-1]:null;
       if(k){const panel=element('div','bailu-ko-panel');
       panel.style.cssText='box-sizing:border-box;background:#f0fbff;border:1px solid #b9e7f4;border-radius:12px;padding:22px 24px;margin:12px auto 18px;max-width:1024px;line-height:1.85;color:#15334b;';
       const h=element('h3','',k[0]);h.style.cssText='font-size:clamp(20px,2.4vw,29px);margin:0 0 12px;color:#0075a6';panel.append(h);
